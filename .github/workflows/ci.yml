@@ -1,0 +1,44 @@
+name: CI — baysoz-pqcbound (Baysöz Labs <baysozlabs@proton.me>)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          version: "0.14.0"
+          enable-cache: true
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Create environment and install package
+        run: |
+          uv venv
+          uv pip install -e .
+          uv pip install pytest ruff semgrep
+
+      - name: Witness self-test
+        run: uv run baysoz-pqcbound --self-test --format json
+
+      - name: Pytest
+        run: uv run pytest -q
+
+      - name: Ruff (E,F,W,S,B)
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Semgrep (p/default)
+        run: uv run semgrep --config p/default --error .

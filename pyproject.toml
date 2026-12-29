@@ -1,0 +1,57 @@
+# pyproject.toml — Baysöz Labs <baysozlabs@proton.me>
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-pqcbound"
+version = "1.0.0"
+description = "Offline post-quantum crypto-agility, CBOM inventory and downgrade-resistance oracle for SSH, TLS 1.3 and X.509 with adversarial witnesses and SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+    "post-quantum",
+    "crypto-agility",
+    "cbom",
+    "appsec",
+    "redteam",
+    "sarif",
+    "nist-ir-8547",
+    "ml-kem",
+    "ml-dsa",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = ["cryptography>=44.0"]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-pqcbound"
+Documentation = "https://github.com/yazilimbaysoz-svg/baysoz-pqcbound#readme"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-pqcbound/issues"
+
+[project.scripts]
+baysoz-pqcbound = "baysoz_pqcbound.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_pqcbound"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
